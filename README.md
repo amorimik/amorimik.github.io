@@ -1,36 +1,64 @@
 # Ingrid Amorim — portfólio de interiores
 
-Primeira versão em HTML, CSS e JavaScript, sem dependências de build. Layout responsivo, menu para celular, projetos com links para as publicações originais, apresentação e contato pelo Instagram.
+Site bilíngue estático, publicado em https://amorimik.github.io/. Um único conjunto de templates gera português e espanhol. A seleção PT / ES é manual e funciona sem JavaScript.
 
-## Visualizar localmente
+## Estrutura
 
-Na pasta do projeto, execute `python3 -m http.server 8000 --bind 127.0.0.1` e abra http://127.0.0.1:8000.
+- `templates/index.html`: página principal compartilhada.
+- `templates/creditos.html`: créditos compartilhados.
+- `templates/partials/language-switch.html`: seletor de idioma compartilhado.
+- `locales/pt-BR.json`: textos em português, idioma de referência.
+- `locales/es.json`: traduções em espanhol com as mesmas chaves.
+- `locales/es.review.json`: hashes dos textos em português revisados para espanhol.
+- `data/site.json`: nomes, imagens, links e dados comuns aos idiomas.
+- `public/`: CSS, JavaScript, imagens e `.nojekyll`.
+- `scripts/`: geração e registro de revisão das traduções.
+- `dist/`: resultado gerado, ignorado pelo Git. Não editar.
 
-## Publicar no GitHub Pages
+## Desenvolvimento
 
-Após enviar os arquivos para a branch `main`, selecione **Settings → Pages → Deploy from a branch → main → / (root)** no repositório. O endereço esperado é https://amorimik.github.io/ após a publicação concluir. O Pages já está ativo e publica automaticamente os envios para `main`. O arquivo `.nojekyll` permite servir os arquivos estáticos diretamente.
+Requer Node.js 22 ou superior. Não há dependências externas nem instalação necessária.
 
-## Conteúdo e identidade
+```sh
+npm test
+npm run build
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
 
-A proposta usa areia, rosé e marrom, inspirados nas peças do Instagram, e tipografia serifada. Os textos de apresentação e projetos foram adaptados de publicações consultadas com a sessão autorizada pelo usuário. Não foram inventados prêmios, formação em design, tempo de experiência, localização ou serviços com preços e condições.
+Abra http://127.0.0.1:8000/ ou http://127.0.0.1:8000/es/. Execute o build novamente após editar os arquivos de origem; não há recarregamento automático.
 
-- `assets/quarto-miguel.jpg`: capa do projeto do quarto do Miguel; fonte: https://www.instagram.com/ingrid_a_amorim/reel/DPXH3RdAVIl/
-- `assets/lavabo.jpg`: primeira imagem do carrossel do lavabo; fonte: https://www.instagram.com/ingrid_a_amorim/p/DQuyP0Yklh4/
-- `assets/ingrid-apresentacao.jpg`: peça de apresentação com retrato e marca; fonte: https://www.instagram.com/ingrid_a_amorim/p/CivkTlquDSj/
-- Abordagem de trabalho: https://www.instagram.com/ingrid_a_amorim/p/DVKB7NzkluL/
-- Transformação de dois banheiros: https://www.instagram.com/ingrid_a_amorim/reel/DQNIfazkoTM/
+## Alterar textos e revisar traduções
 
-As imagens são locais, sem dependência dos endereços temporários do Instagram. Não há credenciais, cookies, embeds ou ferramentas de rastreamento no site. As fontes são carregadas pelo Google Fonts, com alternativas locais de sistema. Os visitantes não precisam de login para visualizar o portfólio; os links externos podem exigir login no Instagram.
+1. Edite a chave em `locales/pt-BR.json` e sua tradução em `locales/es.json`.
+2. Depois de conferir a tradução, registre explicitamente quais chaves revisou:
 
-Os créditos também estão em `creditos.html`. A seleção e o texto são uma proposta inicial para avaliação da designer. Para evoluir, substituir peças com textos sobrepostos por fotografias originais em alta resolução e adicionar os demais projetos escolhidos por ela.
+```sh
+npm run translations:review -- hero.description about.bio
+```
 
-## Editar
+3. Execute `npm test` e `npm run build`.
+4. Envie os arquivos de origem e o registro de revisão no mesmo commit.
 
-Conteúdo: `index.html`. Identidade e layout: `styles.css`. Menu e ano do rodapé: `script.js`.
+O registro guarda um SHA-256 por texto de origem. Quando o português muda, o build exige nova revisão do espanhol, mesmo que a chave já exista. Se a tradução continuar adequada, ela pode ser mantida e a revisão registrada. O registro é uma confirmação humana, não uma avaliação automática da qualidade da tradução; não deve ser atualizado automaticamente no CI.
 
-## Idiomas
+Para adicionar conteúdo, crie a mesma chave nos dois arquivos, use `{{ t.nova.chave }}` no template e registre a revisão. Para remover conteúdo, remova a chave de ambos os idiomas, do registro de revisão e do template. Chaves ausentes, extras, vazias, não utilizadas ou sem revisão atual impedem a publicação. Marcadores desconhecidos também causam erro.
 
-- Português: `/` (`index.html` e `creditos.html`).
-- Espanhol: `/es/` (`es/index.html` e `es/creditos.html`).
+Traduções contêm apenas texto. O gerador escapa caracteres HTML, inclusive em atributos; tags como `<em>` e `<br>` ficam nos templates. Os dados compartilhados usam `{{ data.nurseryUrl }}`, por exemplo. Caminhos relativos e estado ativo do seletor são calculados na geração.
 
-O seletor PT / ES é manual e funciona mesmo sem JavaScript. Não há detecção automática nem preferência salva; o idioma é definido pela página aberta. Navegar para os créditos e retornar mantém o idioma. As duas versões compartilham CSS, JavaScript e imagens. Ao atualizar conteúdo, revise os HTMLs dos dois idiomas. Textos incorporados às imagens originais do Instagram permanecem em português.
+## Publicação
+
+Em **Settings → Pages → Build and deployment → Source**, use **GitHub Actions**.
+
+O workflow `.github/workflows/pages.yml` executa testes e geração em pull requests e envios para `main`. Só a branch `main` publica. É possível executar manualmente pela aba Actions. Apenas `dist/` é enviado ao Pages; templates, traduções, scripts e registro de revisão não fazem parte do site publicado. Uma falha de validação impede o deploy e mantém a última versão publicada.
+
+## Conteúdo e fontes
+
+A identidade usa areia, rosé e marrom, inspirados nas publicações de Ingrid, e tipografia serifada. Textos e imagens foram selecionados de seu perfil; a seleção permanece uma proposta inicial para avaliação da designer.
+
+- Quarto do Miguel: https://www.instagram.com/ingrid_a_amorim/reel/DPXH3RdAVIl/
+- Lavabo acessível: https://www.instagram.com/ingrid_a_amorim/p/DQuyP0Yklh4/
+- Antes e depois do lavabo: https://www.instagram.com/ingrid_a_amorim/reel/DQNIfazkoTM/
+- Apresentação: https://www.instagram.com/ingrid_a_amorim/p/CivkTlquDSj/
+- Abordagem profissional: https://www.instagram.com/ingrid_a_amorim/p/DVKB7NzkluL/
+
+As imagens ficam em `public/assets/`. Textos incorporados às imagens permanecem em português. As fontes são carregadas pelo Google Fonts, com alternativas de sistema. Não há credenciais, cookies ou rastreamento no site. Os links externos do Instagram podem exigir login.
