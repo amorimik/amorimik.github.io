@@ -8,7 +8,7 @@ Na pasta do projeto, execute `python3 -m http.server 8000 --bind 127.0.0.1` e ab
 
 ## Publicar no GitHub Pages
 
-Após enviar os arquivos para a branch `main`, selecione **Settings → Pages → Deploy from a branch → main → / (root)** no repositório. O endereço esperado é https://amorimik.github.io/ após a publicação concluir. Esta etapa ainda não foi realizada. O arquivo `.nojekyll` permite servir os arquivos estáticos diretamente.
+Após enviar os arquivos para a branch `main`, selecione **Settings → Pages → Deploy from a branch → main → / (root)** no repositório. O endereço esperado é https://amorimik.github.io/ após a publicação concluir. O Pages já está ativo e publica automaticamente os envios para `main`. O arquivo `.nojekyll` permite servir os arquivos estáticos diretamente.
 
 ## Conteúdo e identidade
 
@@ -27,3 +27,10 @@ Os créditos também estão em `creditos.html`. A seleção e o texto são uma p
 ## Editar
 
 Conteúdo: `index.html`. Identidade e layout: `styles.css`. Menu e ano do rodapé: `script.js`.
+
+## Idiomas
+
+- Português: `/` (`index.html` e `creditos.html`).
+- Espanhol: `/es/` (`es/index.html` e `es/creditos.html`).
+
+O seletor PT / ES é manual e funciona mesmo sem JavaScript. Não há detecção automática nem preferência salva; o idioma é definido pela página aberta. Navegar para os créditos e retornar mantém o idioma. As duas versões compartilham CSS, JavaScript e imagens. Ao atualizar conteúdo, revise os HTMLs dos dois idiomas. Textos incorporados às imagens originais do Instagram permanecem em português.
