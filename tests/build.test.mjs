@@ -18,10 +18,10 @@ async function edit(root, path, mutate) {
   await writeFile(file, JSON.stringify(value));
 }
 
-test('generates both languages and credits with valid local links and a shared design', async t => {
+test('generates both languages, project pages, and credits with valid local links and a shared design', async t => {
   const root = await fixture(t);
   const pages = await build(root);
-  assert.deepEqual(pages, ['index.html', 'creditos.html', 'es/index.html', 'es/creditos.html']);
+  assert.deepEqual(pages, ['index.html', 'creditos.html', 'projects/studio/index.html', 'projects/chegar-com-presenca/index.html', 'projects/lavabo-acessivel/index.html', 'projects/crescer-juntos/index.html', 'projects/cozinha-a-vista/index.html', 'es/index.html', 'es/creditos.html', 'es/projects/studio/index.html', 'es/projects/chegar-com-presenca/index.html', 'es/projects/lavabo-acessivel/index.html', 'es/projects/crescer-juntos/index.html', 'es/projects/cozinha-a-vista/index.html']);
   for (const page of pages) {
     const html = await readFile(resolve(root, 'dist', page), 'utf8');
     assert.ok(html.includes(`<html lang="${page.startsWith('es/') ? 'es' : 'pt-BR'}">`));
@@ -35,6 +35,37 @@ test('generates both languages and credits with valid local links and a shared d
   const spanish = await readFile(resolve(root, 'dist/es/index.html'), 'utf8');
   assert.ok(spanish.includes('Tu forma'));
   assert.ok(spanish.includes('../index.html'));
+  const studio = await readFile(resolve(root, 'dist/projects/studio/index.html'), 'utf8');
+  const spanishStudio = await readFile(resolve(root, 'dist/es/projects/studio/index.html'), 'utf8');
+  assert.ok(studio.includes('25 M² · LOCAÇÃO POR TEMPORADA'));
+  assert.ok(studio.includes('../../assets/favicon.svg'));
+  assert.ok(spanishStudio.includes('25 M² · ALQUILER DE TEMPORADA'));
+  assert.ok(spanishStudio.includes('../../../assets/favicon.svg'));
+  assert.ok(spanishStudio.includes('../../creditos.html'));
+  const hall = await readFile(resolve(root, 'dist/projects/chegar-com-presenca/index.html'), 'utf8');
+  const spanishHall = await readFile(resolve(root, 'dist/es/projects/chegar-com-presenca/index.html'), 'utf8');
+  assert.ok(hall.includes('80 M² · HALL RESIDENCIAL'));
+  assert.ok(hall.includes('../../assets/favicon.svg'));
+  assert.ok(spanishHall.includes('80 M² · VESTÍBULO RESIDENCIAL'));
+  assert.ok(spanishHall.includes('../../../assets/favicon.svg'));
+  const lavabo = await readFile(resolve(root, 'dist/projects/lavabo-acessivel/index.html'), 'utf8');
+  const spanishLavabo = await readFile(resolve(root, 'dist/es/projects/lavabo-acessivel/index.html'), 'utf8');
+  assert.ok(lavabo.includes('6 M² · ÁREA COMUM RESIDENCIAL'));
+  assert.ok(lavabo.includes('../../assets/favicon.svg'));
+  assert.ok(spanishLavabo.includes('6 M² · ZONA COMÚN RESIDENCIAL'));
+  assert.ok(spanishLavabo.includes('../../../assets/favicon.svg'));
+  const crescerJuntos = await readFile(resolve(root, 'dist/projects/crescer-juntos/index.html'), 'utf8');
+  const spanishCrescerJuntos = await readFile(resolve(root, 'dist/es/projects/crescer-juntos/index.html'), 'utf8');
+  assert.ok(crescerJuntos.includes('8,43 M² · QUARTO COMPARTILHADO'));
+  assert.ok(crescerJuntos.includes('../../assets/crescer-juntos-before.mp4'));
+  assert.ok(spanishCrescerJuntos.includes('8,43 M² · HABITACIÓN COMPARTIDA'));
+  assert.ok(spanishCrescerJuntos.includes('../../../assets/crescer-juntos-before.mp4'));
+  const cozinhaVista = await readFile(resolve(root, 'dist/projects/cozinha-a-vista/index.html'), 'utf8');
+  const spanishCozinhaVista = await readFile(resolve(root, 'dist/es/projects/cozinha-a-vista/index.html'), 'utf8');
+  assert.ok(cozinhaVista.includes('COZINHA, ESTAR E SACADA'));
+  assert.ok(cozinhaVista.includes('../../assets/cozinha-a-vista-04-alinhada.png'));
+  assert.ok(spanishCozinhaVista.includes('COCINA, SALÓN Y BALCÓN'));
+  assert.ok(spanishCozinhaVista.includes('../../../assets/cozinha-a-vista-04-alinhada.png'));
 });
 
 for (const [name, path, mutate, expected] of [

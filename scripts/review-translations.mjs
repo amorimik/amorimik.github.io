@@ -9,6 +9,9 @@ try {
   for (const key of keys) {
     if (!Object.hasOwn(pt, key) || !Object.hasOwn(es, key)) throw new Error(`Translation missing: ${key}`);
   }
+  for (const key of Object.keys(review)) {
+    if (!Object.hasOwn(pt, key)) delete review[key];
+  }
   for (const key of keys) review[key] = sourceHash(pt[key]);
   await writeFile(resolve(projectRoot, 'locales/es.review.json'), JSON.stringify(review, null, 2) + '\n');
   console.log(`Spanish translations marked as reviewed: ${keys.join(', ')}`);

@@ -42,8 +42,8 @@
           <div class="hero-bottom"><span>{{ t.hero.values }}</span><span aria-hidden="true">{{ t.hero.specialty }}</span></div>
         </div>
         <figure class="hero-image">
-          <img src="{{ assetPrefix }}{{ data.nurseryImage }}" width="1704" height="3024" alt="{{ t.hero.imageAlt }}" fetchpriority="high">
-          <figcaption><a href="{{ data.nurseryUrl }}" target="_blank" rel="noopener noreferrer">{{ t.hero.caption }}</a><span>{{ t.hero.project }}<br>{{ data.brandUpper }}</span></figcaption>
+          <img src="{{ assetPrefix }}{{ data.studioHeroImage }}" width="1200" height="1600" alt="{{ t.hero.imageAlt }}" fetchpriority="high">
+          <figcaption><a href="{{ data.studioPath }}">{{ t.hero.caption }}</a><span>{{ t.hero.project }}<br>{{ data.brandUpper }}</span></figcaption>
         </figure>
       </section>
 
@@ -53,17 +53,41 @@
           <p>{{ t.projects.intro }}</p>
         </div>
         <div class="gallery">
-          <figure class="project project-large">
+          <figure class="project project-large project-studio-card">
+            <a class="image-wrap" href="{{ data.studioPath }}" aria-label="{{ t.studio.linkLabel }}"><img src="{{ assetPrefix }}{{ data.studioCoverImage }}" width="1200" height="1600" alt="{{ t.studio.coverAlt }}" loading="lazy"></a>
+            <figcaption><div><span class="project-type">{{ t.studio.category }}</span><h3>{{ t.studio.cardTitle }}</h3></div><span class="project-number">01</span></figcaption>
+            <p class="project-description">{{ t.studio.cardDescription }}</p>
+            <a class="text-link" href="{{ data.studioPath }}">{{ t.studio.cta }} <span aria-hidden="true">↗</span></a>
+          </figure>
+          <figure class="project project-hall-card">
+            <a class="image-wrap" href="{{ data.hallPath }}" aria-label="{{ t.hall.linkLabel }}"><img src="{{ assetPrefix }}{{ data.hallCoverImage }}" width="1536" height="2048" alt="{{ t.hall.coverAlt }}" loading="lazy"></a>
+            <figcaption><div><span class="project-type">{{ t.hall.category }}</span><h3>{{ t.hall.cardTitle }}</h3></div><span class="project-number">02</span></figcaption>
+            <p class="project-description">{{ t.hall.cardDescription }}</p>
+            <a class="text-link" href="{{ data.hallPath }}">{{ t.hall.cta }} <span aria-hidden="true">↗</span></a>
+          </figure>
+          <figure class="project project-lavabo-card">
+            <a class="image-wrap" href="{{ data.lavaboPath }}" aria-label="{{ t.lavabo.linkLabel }}"><img src="{{ assetPrefix }}{{ data.lavaboCoverImage }}" width="1536" height="2048" alt="{{ t.lavabo.coverAlt }}" loading="lazy"></a>
+            <figcaption><div><span class="project-type">{{ t.lavabo.category }}</span><h3>{{ t.lavabo.cardTitle }}</h3></div><span class="project-number">03</span></figcaption>
+            <p class="project-description">{{ t.lavabo.cardDescription }}</p>
+            <a class="text-link" href="{{ data.lavaboPath }}">{{ t.lavabo.cta }} <span aria-hidden="true">↗</span></a>
+          </figure>
+          <figure class="project project-crescer-juntos-card">
+            <a class="image-wrap" href="{{ data.crescerJuntosPath }}" aria-label="{{ t.crescerJuntos.linkLabel }}"><img src="{{ assetPrefix }}{{ data.crescerJuntosCoverImage }}" width="1536" height="2048" alt="{{ t.crescerJuntos.coverAlt }}" loading="lazy"></a>
+            <figcaption><div><span class="project-type">{{ t.crescerJuntos.category }}</span><h3>{{ t.crescerJuntos.cardTitle }}</h3></div><span class="project-number">04</span></figcaption>
+            <p class="project-description">{{ t.crescerJuntos.cardDescription }}</p>
+            <a class="text-link" href="{{ data.crescerJuntosPath }}">{{ t.crescerJuntos.cta }} <span aria-hidden="true">↗</span></a>
+          </figure>
+          <figure class="project project-nursery-card">
             <a class="image-wrap" href="{{ data.nurseryUrl }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t.nursery.linkLabel }}"><img src="{{ assetPrefix }}{{ data.nurseryImage }}" width="1704" height="3024" alt="{{ t.nursery.imageAlt }}" loading="lazy"></a>
-            <figcaption><div><span class="project-type">{{ t.nursery.category }}</span><h3>{{ t.nursery.title }}</h3></div><span class="project-number">01</span></figcaption>
+            <figcaption><div><span class="project-type">{{ t.nursery.category }}</span><h3>{{ t.nursery.title }}</h3></div><span class="project-number">05</span></figcaption>
             <p class="project-description">{{ t.nursery.description }}</p>
             <a class="text-link" href="{{ data.nurseryUrl }}" target="_blank" rel="noopener noreferrer">{{ t.nursery.cta }} <span aria-hidden="true">↗</span></a>
           </figure>
-          <figure class="project">
-            <a class="image-wrap" href="{{ data.bathroomUrl }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t.bathroom.linkLabel }}"><img src="{{ assetPrefix }}{{ data.bathroomImage }}" width="1024" height="1280" alt="{{ t.bathroom.imageAlt }}" loading="lazy"></a>
-            <figcaption><div><span class="project-type">{{ t.bathroom.category }}</span><h3>{{ t.bathroom.title }}</h3></div><span class="project-number">02</span></figcaption>
-            <p class="project-description">{{ t.bathroom.description }}</p>
-            <a class="text-link" href="{{ data.bathroomUrl }}" target="_blank" rel="noopener noreferrer">{{ t.bathroom.cta }} <span aria-hidden="true">↗</span></a>
+          <figure class="project project-cozinha-vista-card">
+            <a class="image-wrap" href="{{ data.cozinhaVistaPath }}" aria-label="{{ t.cozinhaVista.linkLabel }}"><img src="{{ assetPrefix }}{{ data.cozinhaVistaCoverImage }}" width="1200" height="2048" alt="{{ t.cozinhaVista.coverAlt }}" loading="lazy"></a>
+            <figcaption><div><span class="project-type">{{ t.cozinhaVista.category }}</span><h3>{{ t.cozinhaVista.cardTitle }}</h3></div><span class="project-number">06</span></figcaption>
+            <p class="project-description">{{ t.cozinhaVista.cardDescription }}</p>
+            <a class="text-link" href="{{ data.cozinhaVistaPath }}">{{ t.cozinhaVista.cta }} <span aria-hidden="true">↗</span></a>
           </figure>
         </div>
         <p class="reference-note">{{ t.projects.note }}</p>

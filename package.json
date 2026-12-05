@@ -4,7 +4,8 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/update-studio-metrics.mjs && node scripts/build.mjs",
+    "studio:metrics": "node scripts/update-studio-metrics.mjs",
     "test": "node --test",
     "translations:review": "node scripts/review-translations.mjs"
   }

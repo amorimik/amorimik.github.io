@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ lang }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#66483d">
+    <meta name="description" content="{{ t.cozinhaVista.metaDescription }}">
+    <title>{{ t.cozinhaVista.metaTitle }}</title>
+    <link rel="alternate" hreflang="pt-BR" href="https://amorimik.github.io/projects/cozinha-a-vista/">
+    <link rel="alternate" hreflang="es" href="https://amorimik.github.io/es/projects/cozinha-a-vista/">
+    <link rel="alternate" hreflang="x-default" href="https://amorimik.github.io/projects/cozinha-a-vista/">
+    <link rel="icon" href="{{ assetPrefix }}assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ assetPrefix }}styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">{{ t.nav.skip }}</a>
+    <header class="header project-header"><a class="brand" href="{{ homeHref }}" aria-label="{{ t.brand.homeLabel }}"><span class="brand-name">{{ data.brandLower }}<span class="brand-dot">.</span></span><span class="brand-description">{{ t.brand.description }}</span></a>{{> language-switch }}</header>
+    <main id="conteudo" class="project-page">
+      <section class="project-intro"><p class="eyebrow"><span class="small-line" aria-hidden="true"></span> {{ t.cozinhaVista.eyebrow }}</p><p class="project-kicker">{{ t.cozinhaVista.kicker }}</p><h1>{{ t.cozinhaVista.titleLine1 }}<br><em>{{ t.cozinhaVista.titleEmphasis }}</em></h1><p class="project-lede">{{ t.cozinhaVista.description }}</p></section>
+      <figure class="studio-hero-image cozinha-vista-hero-image"><img src="{{ assetPrefix }}{{ data.cozinhaVistaHeroImage }}" width="1200" height="2048" alt="{{ t.cozinhaVista.heroAlt }}" fetchpriority="high"><figcaption>{{ t.cozinhaVista.heroCaption }}</figcaption></figure>
+      <section class="studio-overview" aria-labelledby="cozinha-vista-overview-title"><div><p class="eyebrow">{{ t.cozinhaVista.overviewEyebrow }}</p><h2 id="cozinha-vista-overview-title">{{ t.cozinhaVista.overviewTitle }}</h2></div><div><p>{{ t.cozinhaVista.overviewDescription }}</p><dl><div><dt>{{ t.cozinhaVista.clientLabel }}</dt><dd>{{ t.cozinhaVista.clientValue }}</dd></div><div><dt>{{ t.cozinhaVista.scopeLabel }}</dt><dd>{{ t.cozinhaVista.scopeValue }}</dd></div><div><dt>{{ t.cozinhaVista.interventionLabel }}</dt><dd>{{ t.cozinhaVista.interventionValue }}</dd></div></dl></div></section>
+      <section class="studio-decisions cozinha-vista-decisions" aria-labelledby="cozinha-vista-decisions-title"><div><p class="eyebrow">{{ t.cozinhaVista.decisionsEyebrow }}</p><h2 id="cozinha-vista-decisions-title">{{ t.cozinhaVista.decisionsTitle }}</h2></div><div class="studio-decision-list"><article><h3>{{ t.cozinhaVista.decision1Title }}</h3><p>{{ t.cozinhaVista.decision1Description }}</p></article><article><h3>{{ t.cozinhaVista.decision2Title }}</h3><p>{{ t.cozinhaVista.decision2Description }}</p></article><article><h3>{{ t.cozinhaVista.decision3Title }}</h3><p>{{ t.cozinhaVista.decision3Description }}</p></article></div></section>
+      <section class="studio-chapter studio-after" aria-labelledby="cozinha-vista-after-title"><div class="studio-chapter-copy"><p class="eyebrow">{{ t.cozinhaVista.afterEyebrow }}</p><h2 id="cozinha-vista-after-title">{{ t.cozinhaVista.afterTitle }}</h2><p>{{ t.cozinhaVista.afterDescription }}</p></div><div class="studio-image-grid cozinha-vista-grid"><img src="{{ assetPrefix }}{{ data.cozinhaVistaImage1 }}" width="1200" height="2048" alt="{{ t.cozinhaVista.imageAlt1 }}" loading="lazy"><img src="{{ assetPrefix }}{{ data.cozinhaVistaImage2 }}" width="1200" height="2048" alt="{{ t.cozinhaVista.imageAlt2 }}" loading="lazy"><img src="{{ assetPrefix }}{{ data.cozinhaVistaImage3 }}" width="1200" height="2048" alt="{{ t.cozinhaVista.imageAlt3 }}" loading="lazy"><img src="{{ assetPrefix }}{{ data.cozinhaVistaImage4 }}" width="1200" height="2048" alt="{{ t.cozinhaVista.imageAlt4 }}" loading="lazy"></div></section>
+      <section class="studio-results" aria-labelledby="cozinha-vista-results-title"><p class="eyebrow">{{ t.cozinhaVista.resultsEyebrow }}</p><h2 id="cozinha-vista-results-title">{{ t.cozinhaVista.resultsTitle }}</h2><p>{{ t.cozinhaVista.resultsDescription }}</p></section>
+      <p class="project-back"><a class="text-link" href="{{ homeHref }}">{{ t.cozinhaVista.back }} <span aria-hidden="true">↗</span></a></p>
+    </main>
+    <footer><span>© <span id="year">{{ data.year }}</span> {{ data.brand }}</span><span>{{ t.footer.description }}</span><a href="{{ creditsHref }}">{{ t.footer.credits }}</a></footer>
+  </body>
+</html>

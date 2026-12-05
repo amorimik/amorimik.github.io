@@ -26,6 +26,7 @@ Se uma chave em português mudar, mesmo que a tradução espanhola ainda pareça
 
 - `templates/index.html`: página principal compartilhada.
 - `templates/creditos.html`: página de créditos compartilhada.
+- `templates/project.html`: modelo compartilhado para páginas próprias de projetos.
 - `templates/partials/language-switch.html`: seletor PT/ES compartilhado; preserve-o em todas as páginas.
 - `locales/pt-BR.json`: texto-fonte em português.
 - `locales/es.json`: versão em espanhol, com as mesmas chaves do português.
@@ -37,15 +38,23 @@ Se uma chave em português mudar, mesmo que a tradução espanhola ainda pareça
 
 ## Como adicionar ou alterar um projeto
 
-O layout atual contém dois projetos escritos em `templates/index.html`: `nursery` e `bathroom`. Ao adicionar um projeto, faça todas as partes abaixo na mesma alteração:
+O layout atual contém dois projetos escritos em `templates/index.html`: `nursery` e `bathroom`. Todo projeto novo deve também ter uma página própria, baseada em `templates/project.html`, mesmo que comece com um conteúdo provisório. A convenção de URL obrigatória é:
+
+- Português: `/projects/<slug>/` (por exemplo, `/projects/studio/`)
+- Espanhol: `/es/projects/<slug>/` (por exemplo, `/es/projects/studio/`)
+
+Use um `slug` curto, em minúsculas, sem acentos, espaços ou caracteres especiais. A URL não deve ser traduzida: o mesmo `slug` é usado nos dois idiomas.
+
+Ao adicionar um projeto, faça todas as partes abaixo na mesma alteração:
 
 1. Adicione a imagem otimizada em `public/assets/`.
 2. Acrescente em `data/site.json` os dados não traduzíveis necessários: URL de origem e caminho da imagem.
-3. Acrescente no template a estrutura acessível do projeto, usando `{{ data.nomeDoDado }}` para dados comuns e `{{ t.nomeDoProjeto.campo }}` para cada texto.
-4. Crie todas as chaves do projeto em **ambos** os arquivos de idioma. Normalmente são necessárias: `linkLabel`, `imageAlt`, `category`, `title`, `description` e `cta`.
-5. Se a origem da imagem precisar aparecer nos créditos, atualize `templates/creditos.html` e crie as respectivas chaves em ambos os idiomas.
-6. Revise e registre cada nova ou modificada chave em espanhol.
-7. Ajuste CSS, numeração visual, navegação e textos de seção se a quantidade/ordem de projetos mudar.
+3. Adicione uma entrada de geração em `scripts/build.mjs` usando `templates/project.html`, com os caminhos `projects/<slug>/index.html` e `es/projects/<slug>/index.html`. Não crie páginas manualmente em `dist/`.
+4. Acrescente no template a estrutura acessível do projeto, usando `{{ data.nomeDoDado }}` para dados comuns e `{{ t.nomeDoProjeto.campo }}` para cada texto. Preserve a troca de idioma e os links de volta ao portfólio na página própria.
+5. Crie todas as chaves do projeto em **ambos** os arquivos de idioma. Para uma página própria, inclua metadados, título, descrição, `alt` de cada imagem, seções e links de retorno; para o cartão na página inicial, normalmente são necessárias `linkLabel`, `imageAlt`, `category`, `title`, `description` e `cta`.
+6. Se a origem da imagem precisar aparecer nos créditos, atualize `templates/creditos.html` e crie as respectivas chaves em ambos os idiomas.
+7. Revise e registre cada nova ou modificada chave em espanhol.
+8. Ajuste CSS, numeração visual, navegação e textos de seção se a quantidade/ordem de projetos mudar.
 
 Use `alt` descritivo e específico para cada imagem. Links externos devem abrir com `target="_blank" rel="noopener noreferrer"`. Preserve largura e altura das imagens para evitar saltos de layout e use `loading="lazy"` em imagens que não sejam a principal do hero.
 
@@ -79,7 +88,7 @@ npm test
 npm run build
 ```
 
-Confirme que o build gera as quatro páginas: `index.html`, `creditos.html`, `es/index.html` e `es/creditos.html`. Se a alteração for visual, abra localmente o conteúdo de `dist/` e confira as duas versões, em especial links, imagens, texto cortado e o seletor de idioma.
+Confirme que o build gera as páginas gerais e cada par de páginas de projeto. Para o projeto Studio, isso inclui `projects/studio/index.html` e `es/projects/studio/index.html`. Se a alteração for visual, abra localmente o conteúdo de `dist/` e confira as duas versões, em especial links, imagens, texto cortado e o seletor de idioma.
 
 ## Publicação
 

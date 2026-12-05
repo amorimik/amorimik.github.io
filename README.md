@@ -25,7 +25,7 @@ npm run build
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Abra http://127.0.0.1:8000/ ou http://127.0.0.1:8000/es/. Execute o build novamente após editar os arquivos de origem; não há recarregamento automático.
+Abra http://127.0.0.1:8000/ ou http://127.0.0.1:8000/es/. O `npm run build` também atualiza, quando possível, a avaliação e a quantidade de avaliações do Studio a partir do Airbnb. Se a consulta falhar, são mantidos os últimos valores registrados. Execute o build novamente após editar os arquivos de origem; não há recarregamento automático.
 
 ## Alterar textos e revisar traduções
 
