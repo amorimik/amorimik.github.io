@@ -59,6 +59,8 @@ export async function build(root = projectRoot) {
     { template: 'lavabo.html', ptPath: 'projects/lavabo-acessivel/index.html', esPath: 'es/projects/lavabo-acessivel/index.html' },
     { template: 'crescer-juntos.html', ptPath: 'projects/crescer-juntos/index.html', esPath: 'es/projects/crescer-juntos/index.html' },
     { template: 'cozinha-a-vista.html', ptPath: 'projects/cozinha-a-vista/index.html', esPath: 'es/projects/cozinha-a-vista/index.html' },
+    { template: 'romantismo-em-equilibrio.html', ptPath: 'projects/romantismo-em-equilibrio/index.html', esPath: 'es/projects/romantismo-em-equilibrio/index.html' },
+    { template: 'ficar-fez-sentido.html', ptPath: 'projects/ficar-fez-sentido/index.html', esPath: 'es/projects/ficar-fez-sentido/index.html' },
   ];
   const templates = await Promise.all(pages.map(page => readFile(resolve(root, 'templates', page.template), 'utf8')));
   const usedKeys = new Set(Array.from(templates.join('\n').matchAll(/{{\s*t\.([\w.]+)\s*}}/g), match => match[1]));

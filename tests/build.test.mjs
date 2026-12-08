@@ -21,7 +21,7 @@ async function edit(root, path, mutate) {
 test('generates both languages, project pages, and credits with valid local links and a shared design', async t => {
   const root = await fixture(t);
   const pages = await build(root);
-  assert.deepEqual(pages, ['index.html', 'creditos.html', 'projects/studio/index.html', 'projects/chegar-com-presenca/index.html', 'projects/lavabo-acessivel/index.html', 'projects/crescer-juntos/index.html', 'projects/cozinha-a-vista/index.html', 'es/index.html', 'es/creditos.html', 'es/projects/studio/index.html', 'es/projects/chegar-com-presenca/index.html', 'es/projects/lavabo-acessivel/index.html', 'es/projects/crescer-juntos/index.html', 'es/projects/cozinha-a-vista/index.html']);
+  assert.deepEqual(pages, ['index.html', 'creditos.html', 'projects/studio/index.html', 'projects/chegar-com-presenca/index.html', 'projects/lavabo-acessivel/index.html', 'projects/crescer-juntos/index.html', 'projects/cozinha-a-vista/index.html', 'projects/romantismo-em-equilibrio/index.html', 'projects/ficar-fez-sentido/index.html', 'es/index.html', 'es/creditos.html', 'es/projects/studio/index.html', 'es/projects/chegar-com-presenca/index.html', 'es/projects/lavabo-acessivel/index.html', 'es/projects/crescer-juntos/index.html', 'es/projects/cozinha-a-vista/index.html', 'es/projects/romantismo-em-equilibrio/index.html', 'es/projects/ficar-fez-sentido/index.html']);
   for (const page of pages) {
     const html = await readFile(resolve(root, 'dist', page), 'utf8');
     assert.ok(html.includes(`<html lang="${page.startsWith('es/') ? 'es' : 'pt-BR'}">`));
@@ -66,6 +66,18 @@ test('generates both languages, project pages, and credits with valid local link
   assert.ok(cozinhaVista.includes('../../assets/cozinha-a-vista-04-alinhada.png'));
   assert.ok(spanishCozinhaVista.includes('COCINA, SALÓN Y BALCÓN'));
   assert.ok(spanishCozinhaVista.includes('../../../assets/cozinha-a-vista-04-alinhada.png'));
+  const romantismoEquilibrio = await readFile(resolve(root, 'dist/projects/romantismo-em-equilibrio/index.html'), 'utf8');
+  const spanishRomantismoEquilibrio = await readFile(resolve(root, 'dist/es/projects/romantismo-em-equilibrio/index.html'), 'utf8');
+  assert.ok(romantismoEquilibrio.includes('QUARTO DE CASAL COMPACTO'));
+  assert.ok(romantismoEquilibrio.includes('../../assets/romantismo-em-equilibrio-after-01-alinhada.png'));
+  assert.ok(spanishRomantismoEquilibrio.includes('DORMITORIO DE PAREJA COMPACTO'));
+  assert.ok(spanishRomantismoEquilibrio.includes('../../../assets/romantismo-em-equilibrio-after-01-alinhada.png'));
+  const ficarFezSentido = await readFile(resolve(root, 'dist/projects/ficar-fez-sentido/index.html'), 'utf8');
+  const spanishFicarFezSentido = await readFile(resolve(root, 'dist/es/projects/ficar-fez-sentido/index.html'), 'utf8');
+  assert.ok(ficarFezSentido.includes('SALA E QUARTO DE CASAL'));
+  assert.ok(ficarFezSentido.includes('../../assets/ficar-fez-sentido-after-bedroom-01.jpg'));
+  assert.ok(spanishFicarFezSentido.includes('SALÓN Y DORMITORIO DE PAREJA'));
+  assert.ok(spanishFicarFezSentido.includes('../../../assets/ficar-fez-sentido-after-bedroom-01.jpg'));
 });
 
 for (const [name, path, mutate, expected] of [
