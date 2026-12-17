@@ -28,7 +28,7 @@ test('generates both languages, project pages, and credits with valid local link
     assert.equal((html.match(/aria-current="page"/g) || []).length, 1);
     assert.ok(!html.includes('{{'));
     for (const [, link] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
-      if (link.startsWith('.')) await access(resolve(root, 'dist', page, '..', link));
+      if (link.startsWith('.')) await access(resolve(root, 'dist', page, '..', link.split(/[?#]/)[0]));
     }
   }
   await assert.rejects(access(resolve(root, 'dist/locales')));

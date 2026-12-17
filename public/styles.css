@@ -306,8 +306,7 @@ footer{padding:27px 6%;flex-direction:column;gap:10px}
 .romantismo-equilibrio-after-grid img:first-child{grid-row:span 2}
 .ficar-fez-sentido-hero-image{max-width:420px;margin-left:auto;margin-right:auto}
 .ficar-fez-sentido-hero-image img{height:auto;object-fit:initial;object-position:center}
-.ficar-fez-sentido-bedroom-grid{grid-template-columns:repeat(2,1fr);max-width:880px;margin:0 auto}
-.ficar-fez-sentido-living-grid{grid-template-columns:repeat(3,1fr);max-width:880px;margin:0 auto}
+.ficar-fez-sentido-bedroom-grid,.ficar-fez-sentido-living-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px;margin:0 auto}
 .ficar-fez-sentido-bedroom-grid img,.ficar-fez-sentido-living-grid img{height:auto;object-fit:initial;background:transparent}
 .hall-results-images{display:flex;align-items:flex-start;gap:20px;max-width:740px;margin:44px auto 0;text-align:left;position:relative;isolation:isolate}
 .hall-results-images img{position:static!important;inset:auto!important;z-index:auto;width:calc(50% - 10px);height:auto!important;aspect-ratio:4/5;object-fit:cover;flex:0 1 calc(50% - 10px)}
@@ -345,7 +344,6 @@ footer{padding:27px 6%;flex-direction:column;gap:10px}
 .ficar-fez-sentido-hero-image{max-width:82%;margin-left:auto;margin-right:auto}
 .ficar-fez-sentido-hero-image img{height:auto}
 .ficar-fez-sentido-bedroom-grid,.ficar-fez-sentido-living-grid{grid-template-columns:1fr 1fr;max-width:none}
-.ficar-fez-sentido-living-grid img:last-child{grid-column:span 2;justify-self:center;width:calc(50% - 7px)}
 .studio-results{margin:0 6% 70px;padding:70px 8%}
 .studio-metrics{margin-top:35px}
 .studio-metrics strong{font-size:36px}

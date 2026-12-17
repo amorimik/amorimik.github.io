@@ -69,6 +69,9 @@ export async function build(root = projectRoot) {
   }
   // Render everything before replacing the last successful build.
   const outputs = [];
+  const styleVersion = createHash('sha256')
+    .update(await readFile(resolve(root, 'public/styles.css')))
+    .digest('hex').slice(0, 12);
   for (const lang of ['pt-BR', 'es']) {
     const spanish = lang === 'es';
     for (const [index, page] of pages.entries()) {
@@ -81,6 +84,7 @@ export async function build(root = projectRoot) {
       };
       const values = {
         lang,
+        styleVersion,
         assetPrefix: from === '.' ? './' : `${from.split('/').map(() => '..').join('/')}/`,
         homeHref: relativePath(spanish ? 'es/index.html' : 'index.html'),
         creditsHref: relativePath(spanish ? 'es/creditos.html' : 'creditos.html'),
